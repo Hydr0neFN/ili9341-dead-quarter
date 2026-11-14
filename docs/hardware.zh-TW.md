@@ -34,7 +34,7 @@
 
 - ESP32 上 SPI 腳位幾乎可以映射到任何 GPIO，不像 ESP8266 得靠專用的硬體 SPI 腳位
   （HSPI bus：`MOSI` 在 GPIO13／絲印 D7，`SCK` 在 GPIO14／D5，`MISO` 在 GPIO12／D6）。
-- 你可以把 `SPI_FREQUENCY` 拉高，但僅限於電氣路徑很短的情況。CYD 能跑 55 MHz 是因為
+- 你可以把 `SPI_FREQUENCY` 拉高，但前提是電氣路徑很短。CYD 能跑 55 MHz 是因為
   它的連接是 PCB 上的走線；用杜邦線的話，不管 MCU 標稱能跑多快，都留在 27 到 40 MHz
   之間。
 
