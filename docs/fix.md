@@ -44,10 +44,11 @@ black or navy. The clone's default inversion state differs from the standard one
 If your colours are already correct, leave it out — on a panel with standard
 polarisers this flag would invert them.
 
-**2. Text may read backwards after `setRotation()`.** The `_2` variant initialises
-`MADCTL` (command `0x36`) with byte `0x08` instead of the `0x48` the standard
-driver uses, so a given rotation index can come out mirrored. Try all four
-indices, `setRotation(0)` through `setRotation(3)`, and use the one where text
+**2. Text may read backwards after `setRotation()`.** This was seen with LovyanGFX. In TFT_eSPI
+both drivers share one rotation table ([`ILI9341_Rotation.h`](https://github.com/Bodmer/TFT_eSPI/blob/master/TFT_Drivers/ILI9341_Rotation.h)): the
+`_2` init writes `MADCTL` = `0x08`, but `init()` calls `setRotation()` right after and overwrites it,
+so the flag alone does not change which way a rotation index reads. If your library or panel does
+mirror, try all four indices, `setRotation(0)` through `setRotation(3)`, and use the one where text
 reads left to right.
 
 > **A centred, symmetric test pattern cannot detect a mirrored display.**

@@ -1,0 +1,9 @@
+{
+  "layout": {
+    "source": "src/main.cpp drawReport() at rotation 0 (y positions); placement on the glass read from docs/img/wrong-rot0-residual.jpg",
+    "canvas_w": 240,
+    "canvas_h": 320,
+    "glass_w": 320,
+    "glass_h": 240
+  }
+}

@@ -9,8 +9,8 @@ of it never updates — no matter what the program draws.
 
 Cheap 2.8" 240×320 modules — including the all-in-one boards built around this
 same panel, such as the **ESP32-2432S028**, known in the hobby community as the
-"CYD" (*Cheap Yellow Display*) — almost never carry a genuine Ilitek ILI9341
-controller. They carry a clone.
+"CYD" (*Cheap Yellow Display*) — often do not behave like a genuine Ilitek
+ILI9341 controller. They behave like a clone.
 
 The clone understands the same *commands*. Send it `0x2A` and it knows you mean
 "set the column address window". That is why the display isn't simply dead: a lot
@@ -18,9 +18,9 @@ of it works.
 
 What the clone does **not** share is the startup sequence. It needs different
 internal power settings (registers `PWCTR1` and `PWCTR2`), different
-liquid-crystal voltage levels (VCOM, via `VMCTR1` and `VMCTR2`), different
-colour-curve corrections (the gamma tables), and a different default for
-`MADCTL` — the register that defines orientation and memory scan direction.
+liquid-crystal voltage levels (VCOM, via `VMCTR1` and `VMCTR2`) and different
+colour-curve corrections (the gamma tables). The two TFT_eSPI sequences also write a different
+`MADCTL` value, though the `setRotation()` call at the end of `init()` overwrites it.
 
 ## The driver and the panel disagree about the geometry
 
@@ -29,23 +29,7 @@ driver assumes. The library keeps writing a 240-wide, 320-tall canvas; the panel
 accepts those writes into a differently-shaped region. Two consequences follow,
 and they are exactly what the photos show:
 
-```
-   library writes a 240 x 320 canvas
-              |
-              v
-   panel accepts it into a region of a different shape
-              |
-              +---------------------------+
-              |                           |
-              v                           v
-   along one axis the canvas       along the other it runs
-   is SHORTER than the panel       PAST the end of the panel
-              |                           |
-              v                           v
-   ~25% of the glass is never      the overflow wraps around
-   written -> keeps showing        -> bottom-of-canvas content
-   the previous screen             appears at the top
-```
+![The 240x320 page lands on a 320x240 window: the last 80 columns are never written and rows 240 to 319 wrap over the header](img/stock-driver-layout.png)
 
 `240 / 320 = 75%`, which is where the missing quarter comes from, and it is the
 same proportion reported on the CYD.

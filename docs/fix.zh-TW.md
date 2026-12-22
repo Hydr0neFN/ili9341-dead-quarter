@@ -16,14 +16,14 @@ TFT_eSPI 把 clone 的暫存器組收錄成一個獨立的 driver。就這樣而
 |---|---|
 | **TFT_eSPI**（bodmer） | `ILI9341_2_DRIVER` —— 本專案實測可行的路徑 |
 | **LovyanGFX** | `Panel_ILI9341_2` 類別（但請看下方的 MADCTL 警告） |
-| **Adafruit_ILI9341** | **沒有，也沒有任何 flag。** 換函式庫到 TFT_eSPI 或 LovyanGFX 本身就是修復的一部分。 |
+| **Adafruit_ILI9341** | **沒有，也沒有任何 flag。** 改用 TFT_eSPI 或 LovyanGFX 本身就是修法的一部分。 |
 
 ## 什麼**不能**修好它
 
 **用不同的 rotation 初始化。** 因為 `setRotation()` 會重寫 `MADCTL`，這是很自然會想試的
 一招，而且看起來*像*有進展：在一塊 CYD 上，這讓原本根本不會亮的面板能初始化成功。但就
-到此為止 —— **面板 init 得了，畫進去還是壞的**。把換 rotation 當成「讓一塊板子先有反應」
-的手段，不要當成修復：暫存器組還是錯的，而只有 driver 變體能處理那件事。
+到此為止 —— **面板 init 得了，畫出來還是壞的**。把換 rotation 當成「讓一塊板子先有反應」
+的手段，不要當成修復：暫存器組還是錯的，那只能靠換 driver 變體解決。
 
 ## 接下來可能出現的兩個副作用
 
@@ -36,12 +36,14 @@ TFT_eSPI 把 clone 的暫存器組收錄成一個獨立的 driver。就這樣而
 -D TFT_INVERSION_ON=1
 ```
 
-如果你的顏色本來就正常，就別加 —— 在偏光片是標準規格的面板上，這個 flag 會把正確的
+如果你的顏色本來就正常，就別加 —— 在用標準偏光片的面板上，這個 flag 會把正確的
 顏色弄反。
 
-**2. `setRotation()` 之後文字可能變成鏡像。** `_2` 變體把 `MADCTL`（指令 `0x36`）初始化
-成位元組 `0x08`，而不是標準 driver 用的 `0x48`，所以某個旋轉索引可能會出來是鏡像的。
-四個索引 `setRotation(0)` 到 `setRotation(3)` 都試一遍，用文字能從左讀到右的那一個。
+**2. `setRotation()` 之後文字可能變成鏡像。** 這是在 LovyanGFX 上遇到的。TFT_eSPI 的兩個 driver
+共用同一張 rotation 表（[`ILI9341_Rotation.h`](https://github.com/Bodmer/TFT_eSPI/blob/master/TFT_Drivers/ILI9341_Rotation.h)）：`_2` 的初始化雖然把
+`MADCTL` 寫成 `0x08`，但 `init()` 接著就呼叫 `setRotation()` 蓋掉它，所以單換 flag 不會改變某個旋轉索引
+的閱讀方向。如果你的函式庫或面板真的出現鏡像，把 `setRotation(0)` 到 `setRotation(3)` 四個都試一遍，
+用文字能從左讀到右的那一個。
 
 > **置中對稱的測試圖案無法偵測鏡像。**
 > 鏡像之下，置中方塊的每一個點仍然落在方塊上。測試通過，面板是錯的。
