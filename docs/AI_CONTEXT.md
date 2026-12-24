@@ -15,9 +15,9 @@ touch header (`T_CLK T_CS T_DIN T_DO T_IRQ`). They intend to drive it from an **
 
 A demo has already been built and run on a **NodeMCU v3 (ESP8266)** to isolate one
 specific failure mode, and both the failure and the fix are CONFIRMED on that hardware.
-The same panel + same root cause + same fix were previously CONFIRMED on an
-ESP32-2432S028 ("Cheap Yellow Display" / CYD), which is this exact panel soldered to
-an ESP32.
+The same kind of mismatch (the driver for one chip on a panel with another) was seen
+earlier on an ESP32-2432S028 ("Cheap Yellow Display" / CYD), whose chip is an ST7789.
+Which chip is on this bare module has not been identified.
 
 ## 2. The failure mode — read this before diagnosing anything
 
@@ -37,7 +37,7 @@ what the program draws.
    only one rotation may report "it looks fine now" while it is not.
 
 **CRITICAL — do not accept on-screen markers as evidence of health.** The driver's
-own 240x320 canvas stays fully self-consistent while the panel is broken:
+own 240x320 canvas stays fully self-consistent while the display is failing:
 `tft.width()` returns 240, a column ruler's `239` label renders, right-aligned and
 bottom-aligned "OK" strings both draw and both read cleanly. Every marker drawn in
 driver coordinates reports a pass. The canvas is not what is wrong; where it lands
@@ -52,8 +52,9 @@ in all four rotations, because of symptom 2.
 - a bad panel
 - a memory or buffer-size problem in the sketch
 
-**It IS:** the wrong controller initialisation sequence. The controller on these
-modules is an ILI9341 *clone*. It accepts the same command opcodes but requires a
+**It IS:** the wrong controller initialisation sequence. This panel carries a
+different chip from the one `ILI9341_DRIVER` is written for (called an ILI9341 *clone*
+below; the exact chip on this module is not tested). It accepts the same command opcodes but requires a
 different init sequence — different power control (`PWCTR1`/`PWCTR2`), different VCOM
 (`VMCTR1`/`VMCTR2`), different gamma tables, and a different `MADCTL` base value.
 

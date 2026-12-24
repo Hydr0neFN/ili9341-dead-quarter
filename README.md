@@ -2,7 +2,7 @@
 
 # The Dead Quarter
 
-A quarter of my cheap 2.8" ILI9341 panel would not update. It kept the previous screen there, whatever I drew. The wiring was fine and so was the panel: TFT_eSPI was sending it the wrong start-up sequence, and one build flag fixes it.
+A quarter of my cheap 2.8" ILI9341 panel would not update. It kept the previous screen there, whatever I drew. The wiring was fine, the panel was not faulty and its size was not the problem: I was running the driver for one chip on a panel that carries a different one. One build flag switches to the matching driver. Which chip this module has is not tested. My CYD board had the same problem; its chip is an ST7789.
 
 ![A white full-screen fill on the wrong driver: most of the panel is white, but a strip down the right-hand side still shows the whole previous screen](docs/img/wipe-fail-old-page-survives.jpg)
 
@@ -20,7 +20,7 @@ Fill the whole screen with a flat colour, alternate white and navy a few times, 
 
 > If the driver and the panel agree, the whole glass changes colour together. Any patch that keeps the previous screen is outside the addressable window, and nothing you draw will reach it.
 
-Do not trust anything else. The library's own 240×320 canvas stays self-consistent while the panel is broken, so markers drawn in its coordinates all pass. Here `RIGHT-EDGE OK`, `LAST-ROW OK` and the ruler's `239` are all present, with stale green and blue beside them:
+Do not trust anything else. The library's own 240×320 canvas stays self-consistent while the display is failing like this, so markers drawn in its coordinates all pass. Here `RIGHT-EDGE OK`, `LAST-ROW OK` and the ruler's `239` are all present, with stale green and blue beside them:
 
 <img src="docs/img/wrong-rot0-residual.jpg" width="560" alt="The diagnosis page on the wrong driver: every OK marker renders, LAST-ROW OK sits in the header, and a strip on the right still shows old colour bands">
 
