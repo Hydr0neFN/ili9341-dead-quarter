@@ -17,7 +17,7 @@ A demo has already been built and run on a **NodeMCU v3 (ESP8266)** to isolate o
 specific failure mode, and both the failure and the fix are CONFIRMED on that hardware.
 The same kind of mismatch (the driver for one chip on a panel with another) was seen
 earlier on an ESP32-2432S028 ("Cheap Yellow Display" / CYD), whose chip is an ST7789.
-The chip on this bare module has not been tested.
+Which chip is on this bare module has not been identified.
 
 ## 2. The failure mode — read this before diagnosing anything
 
