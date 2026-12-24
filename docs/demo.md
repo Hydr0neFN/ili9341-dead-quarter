@@ -37,8 +37,8 @@ and navy, in all four rotations.
 > screen is outside the addressable window, and nothing you draw will ever reach
 > it.
 
-The driver's own 240×320 canvas stays perfectly self-consistent while the panel
-is broken. Any marker drawn in driver coordinates will report a pass. What is
+The driver's own 240×320 canvas stays perfectly self-consistent while the display
+is failing like this. Any marker drawn in driver coordinates will report a pass. What is
 wrong is not the canvas; it is where the canvas lands on the glass. Only a
 full-screen wipe tests that.
 

@@ -7,10 +7,12 @@ of it never updates — no matter what the program draws.
 
 ## The controller isn't really an ILI9341
 
-Cheap 2.8" 240×320 modules — including the all-in-one boards built around this
-same panel, such as the **ESP32-2432S028**, known in the hobby community as the
-"CYD" (*Cheap Yellow Display*) — often do not behave like a genuine Ilitek
-ILI9341 controller. They behave like a clone.
+Cheap 2.8" 240×320 modules sold as ILI9341 often do not behave like a genuine
+Ilitek ILI9341 controller: the chip fitted is a different one, so the driver for
+one chip ends up running on a panel that has another. Which chip is on this module
+is not tested, so "clone" below only means "not the chip `ILI9341_DRIVER` is
+written for". My **ESP32-2432S028** board (the "CYD", *Cheap Yellow Display*) had
+the same kind of mismatch; its chip is an ST7789.
 
 The clone understands the same *commands*. Send it `0x2A` and it knows you mean
 "set the column address window". That is why the display isn't simply dead: a lot
