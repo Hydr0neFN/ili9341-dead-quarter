@@ -2,7 +2,7 @@
 
 # The Dead Quarter
 
-A quarter of my cheap 2.8" ILI9341 panel would not update. It kept the previous screen there, whatever I drew. The wiring was fine, the panel was not faulty and its size was not the problem: I was running the driver for one chip on a panel that carries a different one. One build flag switches to the matching driver. Which chip this module has is not tested. My CYD board had the same problem; its chip is an ST7789.
+A quarter of my cheap 2.8" ILI9341 panel would not update. It kept the previous screen there, whatever I drew. The wiring, the panel and its size were all ruled out. The cause was a driver mismatch: the build used the driver for one chip on a panel that carries a different one. One build flag switches to the matching driver. Which chip this module has is not tested. My CYD board had the same problem; its chip is an ST7789.
 
 ![A white full-screen fill on the wrong driver: most of the panel is white, but a strip down the right-hand side still shows the whole previous screen](docs/img/wipe-fail-old-page-survives.jpg)
 
